@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<h2>Food Menu</h2>
+<ul>
+{% for food in foods %}
+<li>
+{{ food.name }} - ₹{{ food.price }}
+<a href="/add-to-cart/{{ food.id }}/">Add to Cart</a>
+</li>
+{% endfor %}
+</ul>
+{% endblock %}

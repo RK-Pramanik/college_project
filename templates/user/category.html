@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<h2>Food Categories</h2>
+<ul>
+{% for category in categories %}
+<li>{{ category.name }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

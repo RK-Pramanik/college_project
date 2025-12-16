@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Food Menu{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <h1 style="color: #667eea; margin-bottom: 30px;">➕ Add New Food Item</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">🍜 Food Name:</label>
+            <input type="text" name="name" required placeholder="Enter food name" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">💰 Price (₹):</label>
+            <input type="number" name="price" step="0.01" required placeholder="Enter price" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">📂 Category:</label>
+            <select name="category" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+                <option value="">-- Select Category --</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">⏰ Time Slot:</label>
+            <select name="time_slot" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+                <option value="">-- Select Slot --</option>
+                <option value="Breakfast">🌅 Breakfast</option>
+                <option value="Lunch">🍽️ Lunch</option>
+                <option value="Dinner">🌙 Dinner</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">📝 Description:</label>
+            <textarea name="description" rows="4" placeholder="Describe the food item..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; font-family: Arial;"></textarea>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">🖼️ Food Image:</label>
+            <input type="file" name="image" accept="image/*" required style="width: 100%; padding: 10px; border: 2px dashed #667eea; border-radius: 5px;">
+        </div>
+
+        <button type="submit" style="width: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border: none; border-radius: 25px; font-weight: 600; font-size: 16px; cursor: pointer; transition: all 0.3s ease;">
+            ✅ Add Food Item
+        </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 20px; color: #666;">
+        <a href="{% url 'admin_orders' %}" style="color: #667eea; text-decoration: none;">← Back to Orders</a>
+    </p>
+</div>
+{% endblock %}

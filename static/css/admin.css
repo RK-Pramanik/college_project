@@ -1,0 +1,28 @@
+body {
+background-color: #eef2f3;
+}
+
+
+h2 {
+color: #1a5276;
+}
+
+
+.admin-panel {
+background: white;
+padding: 20px;
+border-radius: 5px;
+}
+
+
+.admin-panel a {
+display: block;
+margin-bottom: 10px;
+color: #154360;
+font-weight: bold;
+}
+
+
+.admin-panel a:hover {
+color: #0b3c5d;
+}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Smart Canteen - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>🍽️ Welcome to Smart Canteen</h1>
+    <p>Fresh meals delivered to your desk - Order now and enjoy!{% if current_time %} ⏰ {{ current_time }} ({{ auto_time }}){% endif %}</p>
+</div>
+
+<div class="category-section">
+    <h3>📂 Browse by Category</h3>
+    <div class="category-list">
+        {% for cat in categories %}
+            <a href="{% url 'category_food' cat.id %}">{{ cat.name }}</a>
+        {% empty %}
+            <p>No categories available yet.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="food-list-section">
+    <h2>🍜 Today's Menu</h2>
+    
+    {% if foods %}
+        <div class="food-list">
+            {% for item in foods %}
+                <div class="food-card">
+                    <div class="food-card-image-wrapper">
+                        {% if item.image %}
+                            <img src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy">
+                        {% else %}
+                            <img src="https://via.placeholder.com/300x220?text={{ item.name|urlencode }}" alt="No image">
+                        {% endif %}
+                        <div class="food-card-overlay"></div>
+                        <div class="food-badge">{{ item.time_slot }}</div>
+                    </div>
+                    <div class="food-card-content">
+                        <h4>{{ item.name }}</h4>
+                        <p class="food-price">{{ item.price|floatformat:2 }}</p>
+                        <p>{{ item.description|truncatechars:80 }}</p>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'add_cart' item.id %}">🛒 Add to Cart</a>
+                        {% else %}
+                            <p style="color: #999; text-align: center; padding: 10px;">
+                                <a href="{% url 'login' %}" style="color: #667eea; text-decoration: underline;">Login to Order</a>
+                            </p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>😕 No food items available right now.</p>
+            <p>Please check back later!</p>
+        </div>
+    {% endif %}
+</div>
+
+<div class="feedback-section">
+    <h2>📝 Share Your Feedback</h2>
+    <p>We'd love to hear your thoughts about our food and service!</p>
+    <a href="{% url 'feedback' %}">✍️ Leave a Review</a>
+</div>
+
+{% endblock %}

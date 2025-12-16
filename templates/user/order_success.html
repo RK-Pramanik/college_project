@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Placed!{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="color: #667eea; font-size: 36px;">🎉 Order Placed Successfully!</h1>
+    </div>
+
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; text-align: center; margin-bottom: 30px;">
+        <p style="font-size: 14px; margin-bottom: 10px;">Your Order Token</p>
+        <h2 style="font-size: 48px; margin: 10px 0; letter-spacing: 3px;">{{ order.order_token }}</h2>
+        <p style="font-size: 14px; margin-top: 10px;">Please show this token at the counter to collect your order</p>
+    </div>
+
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+        <h3 style="color: #667eea; margin-bottom: 15px;">📋 Order Summary</h3>
+        
+        <p style="margin: 10px 0;"><strong>Order ID:</strong> #{{ order.id }}</p>
+        <p style="margin: 10px 0;"><strong>Status:</strong> <span style="background: #d4edda; color: #155724; padding: 5px 10px; border-radius: 5px;">{{ order.status }}</span></p>
+        <p style="margin: 10px 0;"><strong>Order Date:</strong> {{ order.order_date|date:"d-m-Y H:i" }}</p>
+
+        <hr style="margin: 15px 0; border: none; border-top: 1px solid #ddd;">
+
+        <h4 style="color: #667eea; margin: 15px 0;">Items Ordered:</h4>
+        <ul style="list-style: none; padding: 0;">
+            {% for item in order_items %}
+                <li style="padding: 10px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                    <span><strong>{{ item.food_item.name }}</strong> x{{ item.quantity }}</span>
+                    <span>₹{{ item.price_at_order|floatformat:2 }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <hr style="margin: 15px 0; border: none; border-top: 2px solid #667eea;">
+
+        <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: #667eea;">
+            <span>Total Bill:</span>
+            <span>₹{{ order.total_bill|floatformat:2 }}</span>
+        </div>
+    </div>
+
+    <div style="background: #e7f3ff; border-left: 4px solid #667eea; padding: 15px; border-radius: 5px; margin-bottom: 30px;">
+        <p style="margin: 0; color: #0066cc;">✅ A confirmation email has been sent to <strong>{{ user.email }}</strong></p>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+        <a href="{% url 'home' %}" style="flex: 1; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border-radius: 25px; text-decoration: none; text-align: center; font-weight: 600; transition: all 0.3s ease;">
+            🛒 Continue Shopping
+        </a>
+        <a href="{% url 'pdf_bill' order.id %}?token={{ order.order_token }}" style="flex: 1; background: #f0f0f0; color: #667eea; padding: 15px; border-radius: 25px; text-decoration: none; text-align: center; font-weight: 600; transition: all 0.3s ease;">
+            📄 Download Invoice
+        </a>
+    </div>
+</div>
+{% endblock %}

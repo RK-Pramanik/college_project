@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Canteen{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div style="display: flex; align-items: center;">
+                <a href="{% url 'home' %}" style="font-size: 24px; font-weight: bold; color: #ffd700; margin-right: 30px;">🍽️ Smart Canteen</a>
+                <a href="{% url 'home' %}">🏠 Home</a>
+                <a href="{% url 'cart' %}">🛒 Cart</a>
+            </div>
+            <div>
+                {% if user.is_authenticated %}
+                    {% if user.is_staff %}
+                        <a href="{% url 'admin_dashboard' %}">📊 Admin Panel</a>
+                    {% endif %}
+                    <span style="margin: 0 15px;">👋 {{ user.username }}</span>
+                    <a href="{% url 'logout' %}" style="color: #ffb3b3;">🚪 Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}">🔐 Login</a>
+                    <a href="{% url 'register' %}">✍️ Register</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <div class="content">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Smart Canteen | Serving Delicious Meals Daily</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
