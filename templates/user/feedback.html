@@ -6,7 +6,7 @@
 <div style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
     <h2 style="color: #667eea; margin-bottom: 20px;">📝 Share Your Feedback</h2>
     
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         
         <div style="margin-bottom: 20px;">
@@ -33,6 +33,11 @@
         <div style="margin-bottom: 20px;">
             <label for="id_comment" style="display: block; margin-bottom: 8px; font-weight: 600;">💬 Your Comment:</label>
             <textarea id="id_comment" name="comment" rows="6" placeholder="Tell us what you think..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; font-family: Arial;"></textarea>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="id_image" style="display: block; margin-bottom: 8px; font-weight: 600;">📷 Upload Image (optional):</label>
+            <input type="file" id="id_image" name="image" accept="image/*" style="width: 100%; padding: 8px; border-radius: 5px;" />
         </div>
 
         <button type="submit" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 30px; border: none; border-radius: 25px; font-weight: 600; font-size: 16px; cursor: pointer; width: 100%; transition: all 0.3s ease;">

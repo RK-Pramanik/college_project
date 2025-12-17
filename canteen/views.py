@@ -56,11 +56,14 @@ def user_logout(request):
 
 def _current_time_slot():
     hour = datetime.now().hour
-    if 6 <= hour < 12:
+    if 6 <= hour < 10:
         return 'Breakfast'
-    if 12 <= hour < 17:
+    elif 11 <= hour < 16:
         return 'Lunch'
-    return 'Dinner'
+    elif 19 <= hour < 21:
+        return 'Dinner'
+    else:
+        return 'not avalaible'
 
 
 @login_required
@@ -120,17 +123,44 @@ def remove_cart(request, id):
 @login_required
 def feedback(request):
     if request.method == "POST":
+        food = None
+        food_id = request.POST.get('food_id')
+        if food_id:
+            food = Food.objects.get(id=food_id)
         rating = int(request.POST.get('rating', 5))
         comment = request.POST.get('comment', '')
-        food_id = request.POST.get('food_id')
-        food = Food.objects.get(id=food_id) if food_id else None
-        Feedback.objects.create(user=request.user, food_item=food, rating=rating, comment=comment)
+        image = request.FILES.get('image')
+
+        fb = Feedback.objects.create(user=request.user, food_item=food, rating=rating, comment=comment, image=image)
+
+        # Send notification email to site admin (console backend in DEBUG)
+        try:
+            from django.core.mail import EmailMessage
+            subject = f"New Feedback from {request.user.username}"
+            body_lines = [
+                f"User: {request.user.username}",
+                f"Email: {request.user.email}",
+                f"Rating: {rating}",
+                f"Food: {food.name if food else 'N/A'}",
+                "",
+                "Comment:",
+                comment,
+                "",
+                f"Submitted at: {fb.created_at.strftime('%d-%m-%Y %H:%M:%S')}",
+            ]
+            email = EmailMessage(subject, '\n'.join(body_lines), settings.DEFAULT_FROM_EMAIL, [settings.EMAIL_HOST_USER or settings.DEFAULT_FROM_EMAIL])
+            if image:
+                # Attach uploaded image
+                image.open()
+                email.attach(image.name, image.read(), image.content_type)
+            email.send(fail_silently=True)
+        except Exception:
+            pass
+
         return redirect('home')
 
     foods = Food.objects.all()
     return render(request, 'user/feedback.html', {'foods': foods})
-
-@login_required
 
 @login_required
 def admin_orders(request):

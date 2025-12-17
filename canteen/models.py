@@ -93,6 +93,7 @@ class Feedback(models.Model):
     food_item = models.ForeignKey(Food, on_delete=models.SET_NULL, null=True, blank=True)
     rating = models.IntegerField(choices=[(i, i) for i in range(1, 6)])
     comment = models.TextField()
+    image = models.ImageField(upload_to='feedback/', null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
